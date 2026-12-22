@@ -1,0 +1,33 @@
+name: Report a module / Signaler un module
+description: Tell the shop owner about a problem. / Prévenir le responsable de la boutique d'un problème.
+title: "[Report] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Reports are public: do not write personal information here.
+        Les signalements sont publics : n'écris pas d'informations personnelles ici.
+  - type: input
+    id: module
+    attributes:
+      label: Module
+    validations:
+      required: true
+  - type: dropdown
+    id: reason
+    attributes:
+      label: Reason / Raison
+      options:
+        - "It does not work / Il ne marche pas"
+        - "Dangerous sound / Son dangereux"
+        - "Copied without permission / Copié sans autorisation"
+        - "Offensive or illegal text / Texte choquant ou illégal"
+        - "Other / Autre"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details / Détails
+    validations:
+      required: true

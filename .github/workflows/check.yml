@@ -1,0 +1,38 @@
+name: Check a request
+
+on:
+  issues:
+    types: [opened, edited, reopened]
+
+permissions: {}
+
+concurrency:
+  group: check-${{ github.event.issue.number }}
+
+jobs:
+  check:
+    if: startsWith(github.event.issue.title, '[Module]') && github.event.issue.state == 'open'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NUMBER: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - id: check
+        run: SHOP_REPLY="$RUNNER_TEMP/reply.md" python3 tools/shop.py check
+      - name: Answer
+        env:
+          RESULT: ${{ steps.check.outputs.result }}
+        run: |
+          gh label create approved --color 2ec4b6 --description "Accepted by the shop owner: publishes the module" --force
+          gh label create checked --color 7a5af8 --description "Automatic check passed" --force
+          gh issue edit "$NUMBER" --remove-label approved --remove-label checked || true
+          if [ "$RESULT" = "ok" ]; then gh issue edit "$NUMBER" --add-label checked; fi
+          gh issue comment "$NUMBER" --body-file "$RUNNER_TEMP/reply.md"

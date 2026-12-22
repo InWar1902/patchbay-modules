@@ -1,0 +1,81 @@
+name: Publish
+
+on:
+  issues:
+    types: [labeled]
+  workflow_dispatch:
+    inputs:
+      remove:
+        description: "Module to remove from the shop (its short name, for example: radio-voice). Leave empty to just rebuild the shop."
+        required: false
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: shop
+  cancel-in-progress: false
+
+jobs:
+  update:
+    # Only the owner of the shop can accept a module.
+    if: github.event_name == 'workflow_dispatch' || (github.event.label.name == 'approved' && github.event.sender.login == github.repository_owner && startsWith(github.event.issue.title, '[Module]') && github.event.issue.state == 'open')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+    outputs:
+      result: ${{ steps.publish.outputs.result }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NUMBER: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - id: publish
+        if: github.event_name == 'issues'
+        run: |
+          export SHOP_REPLY="$RUNNER_TEMP/reply.md" SHOP_COMMENTS="$RUNNER_TEMP/comments.json"
+          gh api --paginate --slurp "repos/$GH_REPO/issues/$NUMBER/comments?per_page=100" > "$SHOP_COMMENTS"
+          python3 tools/shop.py publish
+      - name: Remove a module
+        if: github.event_name == 'workflow_dispatch' && inputs.remove != ''
+        env:
+          REMOVE_ID: ${{ inputs.remove }}
+        run: python3 tools/shop.py remove
+      - name: Save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A modules shop.json
+          git diff --cached --quiet || { git commit -m "Update the shop" && git push; }
+      - name: Build the site
+        run: python3 tools/shop.py site "$RUNNER_TEMP/site"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ runner.temp }}/site
+      - name: Answer
+        if: github.event_name == 'issues'
+        env:
+          RESULT: ${{ steps.publish.outputs.result }}
+        run: |
+          gh issue comment "$NUMBER" --body-file "$RUNNER_TEMP/reply.md"
+          if [ "$RESULT" = "ok" ]; then gh issue close "$NUMBER"; else gh issue edit "$NUMBER" --remove-label approved; fi
+
+  deploy:
+    needs: update
+    if: needs.update.outputs.result != 'refused'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

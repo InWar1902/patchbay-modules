@@ -1,0 +1,557 @@
+{
+  "blocks": {
+    "gain": [
+      "gain"
+    ],
+    "eq8": [
+      "b1_on",
+      "b1_type",
+      "b1_freq",
+      "b1_gain",
+      "b1_q",
+      "b1_slope",
+      "b2_on",
+      "b2_type",
+      "b2_freq",
+      "b2_gain",
+      "b2_q",
+      "b2_slope",
+      "b3_on",
+      "b3_type",
+      "b3_freq",
+      "b3_gain",
+      "b3_q",
+      "b3_slope",
+      "b4_on",
+      "b4_type",
+      "b4_freq",
+      "b4_gain",
+      "b4_q",
+      "b4_slope",
+      "b5_on",
+      "b5_type",
+      "b5_freq",
+      "b5_gain",
+      "b5_q",
+      "b5_slope",
+      "b6_on",
+      "b6_type",
+      "b6_freq",
+      "b6_gain",
+      "b6_q",
+      "b6_slope",
+      "b7_on",
+      "b7_type",
+      "b7_freq",
+      "b7_gain",
+      "b7_q",
+      "b7_slope",
+      "b8_on",
+      "b8_type",
+      "b8_freq",
+      "b8_gain",
+      "b8_q",
+      "b8_slope",
+      "out"
+    ],
+    "eq3": [
+      "low",
+      "mid",
+      "midf",
+      "high"
+    ],
+    "gate": [
+      "thr",
+      "range",
+      "atk",
+      "hold",
+      "rel",
+      "hyst",
+      "hpf"
+    ],
+    "comp": [
+      "thr",
+      "ratio",
+      "atk",
+      "rel",
+      "knee",
+      "makeup",
+      "mix",
+      "hpf"
+    ],
+    "limiter": [
+      "gain",
+      "ceil",
+      "rel"
+    ],
+    "deess": [
+      "freq",
+      "width",
+      "thr",
+      "ratio",
+      "max",
+      "listen"
+    ],
+    "denoise": [
+      "force",
+      "red",
+      "smooth",
+      "listen"
+    ],
+    "mbcomp": [
+      "xo1",
+      "xo2",
+      "thrL",
+      "thrM",
+      "thrH",
+      "ratL",
+      "ratM",
+      "ratH",
+      "gainL",
+      "gainM",
+      "gainH",
+      "atk",
+      "rel"
+    ],
+    "bassctl": [
+      "freq",
+      "punch",
+      "sustain",
+      "peak",
+      "delta",
+      "zoom"
+    ],
+    "sat": [
+      "drive",
+      "type",
+      "tone",
+      "mix",
+      "out"
+    ],
+    "delay": [
+      "time",
+      "fb",
+      "damp",
+      "pp",
+      "mix"
+    ],
+    "reverb": [
+      "size",
+      "damp",
+      "width",
+      "pre",
+      "mix"
+    ],
+    "stereo": [
+      "width",
+      "bal",
+      "mono",
+      "swap"
+    ],
+    "chorus": [
+      "rate",
+      "depth",
+      "delay",
+      "fb",
+      "width",
+      "mix"
+    ],
+    "phaser": [
+      "rate",
+      "depth",
+      "centre",
+      "stages",
+      "fb",
+      "mix"
+    ],
+    "exciter": [
+      "freq",
+      "amount",
+      "drive"
+    ],
+    "xfeed": [
+      "amount",
+      "freq",
+      "delay"
+    ],
+    "fx:lowpass": [
+      "freq",
+      "res",
+      "slope",
+      "wet"
+    ],
+    "fx:highpass": [
+      "freq",
+      "res",
+      "slope",
+      "wet"
+    ],
+    "fx:bandpass": [
+      "freq",
+      "width",
+      "wet",
+      "out"
+    ],
+    "fx:notch": [
+      "freq",
+      "width",
+      "harmonics"
+    ],
+    "fx:bell": [
+      "freq",
+      "boost",
+      "width"
+    ],
+    "fx:tilt": [
+      "tilt",
+      "centre",
+      "bass",
+      "air"
+    ],
+    "fx:comb": [
+      "note",
+      "ring",
+      "soft",
+      "wet"
+    ],
+    "fx:autowah": [
+      "low",
+      "sens",
+      "res",
+      "attack",
+      "release",
+      "wet"
+    ],
+    "fx:lfofilter": [
+      "rate",
+      "low",
+      "high",
+      "res",
+      "shape"
+    ],
+    "fx:vowel": [
+      "vowel",
+      "move",
+      "rate",
+      "wet"
+    ],
+    "fx:crush": [
+      "bits",
+      "rate",
+      "soft",
+      "wet"
+    ],
+    "fx:fold": [
+      "drive",
+      "offset",
+      "tone",
+      "out",
+      "wet"
+    ],
+    "fx:fuzz": [
+      "drive",
+      "low",
+      "tone",
+      "shape",
+      "out"
+    ],
+    "fx:clip": [
+      "drive",
+      "ceiling",
+      "wet"
+    ],
+    "fx:tape": [
+      "drive",
+      "wow",
+      "speed",
+      "tone",
+      "hiss"
+    ],
+    "fx:phone": [
+      "low",
+      "high",
+      "dirt",
+      "crackle",
+      "wet"
+    ],
+    "fx:vinyl": [
+      "crackle",
+      "dust",
+      "warp",
+      "age"
+    ],
+    "fx:sub": [
+      "amount",
+      "track",
+      "tone",
+      "dry"
+    ],
+    "fx:tremolo": [
+      "rate",
+      "depth",
+      "shape"
+    ],
+    "fx:autopan": [
+      "rate",
+      "width",
+      "centre"
+    ],
+    "fx:vibrato": [
+      "rate",
+      "depth",
+      "spread"
+    ],
+    "fx:ringmod": [
+      "freq",
+      "drift",
+      "wet"
+    ],
+    "fx:chopper": [
+      "bpm",
+      "division",
+      "open",
+      "soft",
+      "depth"
+    ],
+    "fx:flanger": [
+      "rate",
+      "depth",
+      "back",
+      "spread",
+      "wet"
+    ],
+    "fx:echo": [
+      "timing",
+      "back",
+      "dark",
+      "thin",
+      "cross",
+      "wet"
+    ],
+    "fx:riser": [
+      "timing",
+      "shift",
+      "back",
+      "dark",
+      "wet"
+    ],
+    "fx:haas": [
+      "timing",
+      "amount",
+      "safe"
+    ],
+    "fx:rotary": [
+      "speed",
+      "amount",
+      "warm",
+      "split"
+    ],
+    "fx:room": [
+      "size",
+      "decay",
+      "dark",
+      "wet"
+    ],
+    "fx:pitch": [
+      "shift",
+      "fine",
+      "wet"
+    ],
+    "fx:harmony": [
+      "one",
+      "two",
+      "level1",
+      "level2",
+      "wide"
+    ],
+    "fx:robot": [
+      "note",
+      "metal",
+      "grit",
+      "wet"
+    ],
+    "fx:doubler": [
+      "amount",
+      "detune",
+      "timing",
+      "wide"
+    ],
+    "fx:whisper": [
+      "amount",
+      "bright",
+      "speed"
+    ],
+    "fx:transient": [
+      "attack",
+      "sustain",
+      "out"
+    ],
+    "fx:easycomp": [
+      "amount",
+      "speed",
+      "out"
+    ],
+    "fx:expander": [
+      "threshold",
+      "amount",
+      "release"
+    ],
+    "fx:pump": [
+      "bpm",
+      "depth",
+      "curve"
+    ],
+    "fx:volume": [
+      "level",
+      "pan"
+    ],
+    "fx:monobass": [
+      "freq",
+      "width"
+    ],
+    "fx:midside": [
+      "centre",
+      "edges",
+      "air"
+    ],
+    "fx:channels": [
+      "mode",
+      "flipL",
+      "flipR"
+    ],
+    "fx:latency": [
+      "timing",
+      "gap"
+    ],
+    "fx:tone": [
+      "kind",
+      "freq",
+      "level",
+      "keep"
+    ],
+    "code": null
+  },
+  "icons": [
+    "input",
+    "vbanin",
+    "gain",
+    "eq8",
+    "eq3",
+    "gate",
+    "comp",
+    "limiter",
+    "deess",
+    "denoise",
+    "mbcomp",
+    "bassctl",
+    "sat",
+    "delay",
+    "reverb",
+    "stereo",
+    "chorus",
+    "phaser",
+    "exciter",
+    "xfeed",
+    "output",
+    "vbanout",
+    "sysvol",
+    "lowpass",
+    "highpass",
+    "bandpass",
+    "notch",
+    "bell",
+    "tilt",
+    "comb",
+    "wah",
+    "lfofilter",
+    "vowel",
+    "crush",
+    "fold",
+    "fuzz",
+    "softclip",
+    "cassette",
+    "phone",
+    "vinyl",
+    "subbass",
+    "tremolo",
+    "autopan",
+    "vibrato",
+    "ringmod",
+    "chopper",
+    "flanger",
+    "echo",
+    "riser",
+    "wide",
+    "rotary",
+    "room",
+    "pitch",
+    "harmony",
+    "robot",
+    "doubler",
+    "whisper",
+    "transient",
+    "easycomp",
+    "expander",
+    "pump",
+    "volume",
+    "monobass",
+    "midside",
+    "channels",
+    "offset",
+    "generator",
+    "code",
+    "note",
+    "notes",
+    "star",
+    "heart",
+    "bolt",
+    "moon",
+    "sun",
+    "cloud",
+    "drop",
+    "snow",
+    "leaf",
+    "mountain",
+    "waves",
+    "radio",
+    "drum",
+    "piano",
+    "guitar",
+    "ghost",
+    "skull",
+    "alien",
+    "cat",
+    "paw",
+    "smile",
+    "crown",
+    "diamond",
+    "eye",
+    "rocket",
+    "planet",
+    "atom",
+    "infinity",
+    "spiral",
+    "target",
+    "hexagon",
+    "key",
+    "lock",
+    "gear",
+    "puzzle",
+    "ringbell",
+    "megaphone",
+    "gamepad",
+    "tv",
+    "flask",
+    "wand",
+    "shield",
+    "trophy",
+    "coffee",
+    "dice",
+    "hourglass",
+    "city",
+    "sword",
+    "anchor",
+    "flower",
+    "pbmodule"
+  ]
+}

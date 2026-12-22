@@ -1,0 +1,26 @@
+name: Publish a module / Publier un module
+description: Send a module made with Patchbay Audio. / Envoyer un module créé avec Patchbay Audio.
+title: "[Module] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Patchbay Audio has copied your module. **Click in the box below, then press Ctrl+V.**
+        Patchbay Audio a copié ton module. **Clique dans la case ci-dessous, puis appuie sur Ctrl+V.**
+
+        Everything you send here is public. / Tout ce que tu envoies ici est public.
+  - type: textarea
+    id: module
+    attributes:
+      label: Module
+      description: "Paste here / Colle ici"
+      render: json
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules / Règles
+      options:
+        - label: "I made this module, or I have the right to share it under the licence it shows. / J'ai créé ce module, ou j'ai le droit de le partager avec la licence indiquée."
+          required: true
