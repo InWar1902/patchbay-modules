@@ -1,4 +1,15 @@
 {
- "modules": {},
+ "modules": {
+  "test01": {
+   "name": "test01",
+   "author": "InWar1902",
+   "owner": 198570384,
+   "account": "InWar1902",
+   "version": "1.0",
+   "first": "2026-12-22",
+   "date": "2026-12-22",
+   "request": 1
+  }
+ },
  "removed": {}
 }

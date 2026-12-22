@@ -1,0 +1,103 @@
+{
+ "format": "patchbay-module",
+ "version": 1,
+ "name": "test01",
+ "author": "InWar1902",
+ "description": "description test01",
+ "licence": "CC BY 4.0",
+ "moduleVersion": "1.0",
+ "sound": {
+  "blocks": [
+   {
+    "kind": "bassctl",
+    "x": 0,
+    "y": 0,
+    "params": {
+     "delta": 0.0,
+     "freq": 120.0,
+     "peak": 0.0,
+     "punch": 0.0,
+     "sustain": 0.0,
+     "zoom": 300.0
+    }
+   }
+  ],
+  "cables": [
+   [
+    -1,
+    0,
+    0,
+    0
+   ],
+   [
+    -1,
+    1,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    -1,
+    0
+   ],
+   [
+    0,
+    1,
+    -1,
+    1
+   ]
+  ]
+ },
+ "controls": [
+  {
+   "id": "c1",
+   "name": "Coupure",
+   "value": 0.49303,
+   "targets": [
+    {
+     "block": 0,
+     "param": "freq",
+     "from": 40.0,
+     "to": 300.0
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "name": "Punch",
+   "value": 0.5,
+   "targets": [
+    {
+     "block": 0,
+     "param": "punch",
+     "from": -12.0,
+     "to": 12.0
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "name": "Sustain",
+   "value": 0.5,
+   "targets": [
+    {
+     "block": 0,
+     "param": "sustain",
+     "from": -12.0,
+     "to": 12.0
+    }
+   ]
+  }
+ ],
+ "look": {
+  "colour": "#2ec4b6",
+  "icon": "pbmodule",
+  "style": "knobs",
+  "face": "arc",
+  "size": 1,
+  "columns": 3,
+  "screen": "none"
+ },
+ "presets": []
+}
